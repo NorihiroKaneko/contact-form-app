@@ -3,15 +3,14 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use App\Models\Contact;
-use App\Http\Resources\ContactResource;
 use App\Http\Requests\Api\V1\IndexContactRequest;
 use App\Http\Requests\Api\V1\StoreContactRequest;
 use App\Http\Requests\Api\V1\UpdateContactRequest;
+use App\Http\Resources\ContactResource;
+use App\Models\Contact;
 
 class ContactController extends Controller
 {
-
     public function index(IndexContactRequest $request)
     {
         $query = Contact::with(['category', 'tags']);
@@ -49,12 +48,14 @@ class ContactController extends Controller
         $contact = Contact::create($validated);
         $contact->tags()->attach($validated['tag_ids'] ?? []);
         $contact->load(['category', 'tags']);
+
         return (new ContactResource($contact))->response()->setStatusCode(201);
     }
 
     public function show(Contact $contact)
     {
         $contact->load(['category', 'tags']);
+
         return new ContactResource($contact);
     }
 
@@ -64,12 +65,14 @@ class ContactController extends Controller
         $contact->update($validated);
         $contact->tags()->sync($validated['tag_ids'] ?? []);
         $contact->load(['category', 'tags']);
+
         return new ContactResource($contact);
     }
 
     public function destroy(Contact $contact)
     {
         $contact->delete();
+
         return response()->json(null, 204);
     }
 }

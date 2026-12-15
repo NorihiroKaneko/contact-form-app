@@ -7,7 +7,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ContactResource extends JsonResource
 {
-    
     public function toArray(Request $request): array
     {
         return [
@@ -17,7 +16,7 @@ class ContactResource extends JsonResource
             'last_name' => $this->last_name,
             'gender' => $this->gender,
             'email' => $this->email,
-            'tel' => $this->tel,  
+            'tel' => $this->tel,
             'address' => $this->address,
             'building' => $this->building,
             'detail' => $this->detail,
